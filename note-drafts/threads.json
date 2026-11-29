@@ -1,0 +1,26 @@
+[
+ {
+  "text": "AE でテロップに3重フチを付けるたびに、レイヤーを3枚重ねていませんか？\n\n「Caption Styler」は、テキストレイヤーにエフェクトを1つ付けるだけで\n・最大3重のフチ\n・影\n・角丸の座布団\nをまとめて付けられる After Effects 用プラグインです。\n\n文字を打ち直してもフチや座布団が自動で追従するので、テロップの修正がラクになります。\n\n1,980円｜Windows（Mac版も同梱）\nhttps://tkbtelop.booth.pm/items/9182394\n\n#AfterEffects #テロップ #動画編集",
+  "img": "https://tkobayashibewitch-bit.github.io/caption-styler/img/01.jpg"
+ },
+ {
+  "text": "対談・ゲーム実況のテロップ、話す人ごとに色や位置を手で変えていませんか？\n\n「Speaker Telop」は、SRT 字幕を読み込むだけで\n・話者ごとの色\n・位置\n・アイコン\nを自動で割り当てて、テロップを一気に並べる After Effects 用スクリプトです。\n\n長い行の自動改行にも対応しています。\n\n1,980円｜Caption Styler とのセットは 3,480円\nhttps://tkbtelop.booth.pm/items/9182695\n\n#AfterEffects #テロップ #切り抜き動画",
+  "img": "https://tkobayashibewitch-bit.github.io/speaker-telop/img/01.jpg"
+ },
+ {
+  "text": "漢字が書き順どおりに1画ずつ描かれていくアニメ、AE でボタン1つで作れます。\n\n「Kakijun Motion」は、文字を入れて「作成」を押すだけ。\n・常用漢字を含む約6,400字＋ひらがな・カタカナ\n・筆ペン風／マーカーなど線のスタイル\n・縦書き、下書き表示にも対応\n\nタイトル演出や、漢字・習字の教材動画にどうぞ。\n\n1,980円｜Windows・Mac\nhttps://tkbtelop.booth.pm/items/9183069\n\n#AfterEffects #書き順 #モーショングラフィックス",
+  "img": "https://tkobayashibewitch-bit.github.io/kakijun-motion/img/01.jpg"
+ },
+ {
+  "text": "スナップ動画の通行人の顔隠し、1コマずつキーフレームを打っていませんか？\n\n「Face Stamp」は、AI が動画の中の顔を見つけて追いかけ、絵文字や好きな画像のスタンプを自動で貼るパネルです。\n\n・複数人OK、隠す顔をクリックで選べる\n・手で顔が一瞬隠れてもスタンプはキープ\n・顔の認識はPCの中だけ。動画をネットに送りません\n\n980円｜Premiere Pro / After Effects 両対応\nhttps://tkbtelop.booth.pm/items/9245396\n\n#PremierePro #顔隠し #動画編集",
+  "img": "https://raw.githubusercontent.com/tkobayashibewitch-bit/tkobayashibewitch-bit.github.io/claude/project-thread-n57iui/note-drafts/img/fs01.jpg"
+ },
+ {
+  "text": "Premiere のテロップに、座布団やアイコンを1つずつコピペしていませんか？\n\n「Caption Deco」は、\n・座布団・多重フチを全テロップに一括で\n・1行ごとの座布団（CapCut 風）もOK\n・「佐藤：」などの名前から話者アイコンを自動で並べる\nPremiere Pro 用のパネルです。\n\n対談・ゲーム実況・切り抜き動画の編集が一気に速くなります。\n\n発売記念 2,480円（のちに 2,980円）\nhttps://tkbtelop.booth.pm/items/9245469\n\n#PremierePro #テロップ #切り抜き動画",
+  "img": "https://raw.githubusercontent.com/tkobayashibewitch-bit/tkobayashibewitch-bit.github.io/claude/project-thread-n57iui/note-drafts/img/cd01.jpg"
+ },
+ {
+  "text": "動画編集の「毎回の手作業」を減らす道具を作っています。\n\n・Caption Styler：AE の3重フチ・座布団\n・Speaker Telop：SRT から話者別テロップ\n・Kakijun Motion：書き順アニメ\n・Face Stamp：顔スタンプ自動追従\n・Caption Deco：Premiere テロップ一括デコ\n\n使い方や Q&A は note で書いています。\nhttps://tkbtelop.booth.pm/\n\n#動画編集 #AfterEffects #PremierePro",
+  "img": null
+ }
+]
