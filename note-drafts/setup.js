@@ -13,7 +13,7 @@ for(let k=0;k<40;k++){await sleep(500);const ims=[...ed.querySelectorAll('img')]
 for(let k=0;k<12;k++){const p=[...ed.querySelectorAll('p')].find(p=>/^IMGMARK\d+$/.test(p.textContent.trim()));if(!p)break;const prev=p.previousElementSibling;
 r=document.createRange();r.selectNodeContents(prev);r.collapse(false);r.setEnd(p,p.childNodes.length);s=getSelection();s.removeAllRanges();s.addRange(r);ed.focus();await sleep(300);document.execCommand('delete');await sleep(400);}
 const ta=document.querySelector('textarea');Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(ta,A.title);ta.dispatchEvent(new Event('input',{bubbles:true}));
-const eb=await (await fetch(A.eye)).blob();const bm=await createImageBitmap(eb);const c=document.createElement('canvas');c.width=1280;c.height=670;const g=c.getContext('2d');g.fillStyle='#1b1f2b';g.fillRect(0,0,1280,670);g.drawImage(bm,305,0,670,670);
+const eb=await (await fetch(A.eye)).blob();const bm=await createImageBitmap(eb);const c=document.createElement('canvas');c.width=1280;c.height=670;const g=c.getContext('2d');g.fillStyle='#1b1f2b';g.fillRect(0,0,1280,670);if(bm.width/bm.height>1.5)g.drawImage(bm,0,0,1280,670);else g.drawImage(bm,305,0,670,670);
 const o=await new Promise(res=>c.toBlob(res,'image/jpeg',0.92));const ef=new File([o],'eyecatch.jpg',{type:'image/jpeg'});
 const oc=HTMLInputElement.prototype.click;HTMLInputElement.prototype.click=function(){if(this.type==='file'){const d=new DataTransfer();d.items.add(ef);this.files=d.files;this.dispatchEvent(new Event('change',{bubbles:true}));HTMLInputElement.prototype.click=oc;return;}return oc.call(this);};
 document.querySelectorAll('*').forEach(e=>{if(e.scrollTop>0)e.scrollTop=0});
