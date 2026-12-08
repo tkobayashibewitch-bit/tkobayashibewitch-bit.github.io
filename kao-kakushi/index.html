@@ -21,6 +21,13 @@
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="./app.css">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="theme-color" content="#14161c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="顔かくし">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -45,6 +52,12 @@
 
 <main>
 <section class="kk-app"><div class="wrap">
+
+<div class="kk-card kk-install" id="installBox" hidden>
+  <p><b>📱 ホーム画面に追加すると、アプリのように使えます</b></p>
+  <p class="small muted" id="installHow"></p>
+  <div class="cta-row"><button type="button" class="btn small" id="btnInstall" hidden>ホーム画面に追加</button><button type="button" class="linkbtn" id="btnInstallClose">閉じる</button></div>
+</div>
 
 <div id="step1" class="kk-card">
   <h2><span class="num">1</span>動画を選ぶ</h2>

@@ -439,4 +439,24 @@ if (!("VideoDecoder" in window) || !("VideoEncoder" in window)) {
   msg("limitNote", "このブラウザは動画の処理に対応していません。最新の Chrome / Edge / Safari でお試しください。", true);
 }
 tryCode(localStorage.getItem("kk-pro") || "", true);
+// ---------- app (home screen) ----------
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
+(function installHint() {
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  if (standalone || localStorage.getItem("kk-install-closed")) return;
+  const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const box = $("installBox");
+  $("btnInstallClose").onclick = () => { box.hidden = true; localStorage.setItem("kk-install-closed", "1"); };
+  if (ios) {
+    $("installHow").textContent = "Safari の下にある共有ボタン（□に↑）→「ホーム画面に追加」を押してください。";
+    box.hidden = false;
+  }
+  window.addEventListener("beforeinstallprompt", (e) => {      // Android Chrome / PC Chrome / Edge
+    e.preventDefault();
+    $("installHow").textContent = "次から、ホーム画面のアイコンですぐ開けます。";
+    $("btnInstall").hidden = false; box.hidden = false;
+    $("btnInstall").onclick = () => { e.prompt(); e.userChoice.finally(() => { box.hidden = true; }); };
+  });
+})();
+
 window.KK = { loadFile, analyze, exportVideo, state: () => ({ A, dur, limitEnd, dispW, dispH, fps, pro, resultBlob }) }; // for tests

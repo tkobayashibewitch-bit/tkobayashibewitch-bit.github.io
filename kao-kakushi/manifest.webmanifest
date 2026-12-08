@@ -1,0 +1,16 @@
+{
+  "name": "顔かくしメーカー",
+  "short_name": "顔かくし",
+  "description": "動画の顔を自動でスタンプ・ぼかし・モザイクで隠す",
+  "lang": "ja",
+  "start_url": "/kao-kakushi/?app=1",
+  "scope": "/kao-kakushi/",
+  "display": "standalone",
+  "background_color": "#14161c",
+  "theme_color": "#14161c",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
