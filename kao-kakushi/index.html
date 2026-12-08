@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>顔かくしメーカー｜動画の顔を自動でスタンプ・ぼかし（無料・アップロード不要）</title>
+<meta name="description" content="ショート動画の顔を、AIが自動で見つけて絵文字スタンプ・ぼかし・モザイクで隠します。動画はサーバーに送らず、スマホやPCのブラウザの中だけで処理。TikTok・リール・YouTubeショートを顔出しなしで。">
+<meta name="keywords" content="顔隠し,顔出しなし,ショート動画,TikTok,リール,YouTubeショート,顔 スタンプ 動画,顔 ぼかし 自動,モザイク 自動">
+<link rel="canonical" href="https://tkobayashibewitch-bit.github.io/kao-kakushi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TKB テロップ工房">
+<meta property="og:title" content="顔かくしメーカー｜動画の顔を自動でスタンプ・ぼかし">
+<meta property="og:description" content="顔出しなしでショート動画を。AIが顔を自動で追いかけて、スタンプやぼかしで隠します。動画はアップロードされません。">
+<meta property="og:url" content="https://tkobayashibewitch-bit.github.io/kao-kakushi/">
+<meta property="og:image" content="https://tkobayashibewitch-bit.github.io/assets/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=M+PLUS+Rounded+1c:wght@800&display=swap">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="./app.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "顔かくしメーカー",
+ "url": "https://tkobayashibewitch-bit.github.io/kao-kakushi/",
+ "applicationCategory": "MultimediaApplication",
+ "operatingSystem": "Web browser",
+ "inLanguage": "ja",
+ "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" }
+}
+</script>
+</head>
+<body>
+<nav class="topnav"><div class="wrap"><a class="logo" href="/">TKB テロップ工房</a><div class="links"><a href="/">トップ</a><a href="/kao-kakushi/" aria-current="page">顔かくしメーカー</a></div></div></nav>
+
+<header class="hero kk-hero"><div class="wrap">
+<p class="brand">無料・登録なし・アップロードなし</p>
+<h1>顔出しなしで、<br>ショート動画を。</h1>
+<p class="lead">動画を選ぶだけで、AIが顔を見つけて追いかけ、絵文字スタンプ・ぼかし・モザイクで自動で隠します。処理はすべてあなたのスマホ・PCのブラウザの中。動画がどこかに送られることはありません。</p>
+</div></header>
+
+<main>
+<section class="kk-app"><div class="wrap">
+
+<div id="step1" class="kk-card">
+  <h2><span class="num">1</span>動画を選ぶ</h2>
+  <label class="kk-drop" id="drop">
+    <input type="file" id="fileIn" accept="video/*">
+    <span class="big">タップして動画を選ぶ</span>
+    <span class="muted">またはここにドラッグ＆ドロップ（MP4 / MOV / WebM）</span>
+  </label>
+  <p class="muted small" id="limitNote">無料版は最初の60秒まで処理します。</p>
+</div>
+
+<div id="work" hidden>
+  <div class="kk-grid">
+    <div class="kk-stage">
+      <div class="kk-screen" id="screen">
+        <canvas id="view" aria-label="プレビュー"></canvas>
+        <div class="kk-busy" id="busy" hidden><div class="spin"></div><p id="busyText">準備中…</p><div class="bar"><i id="barFill"></i></div><button type="button" class="btn small alt" id="btnCancel">中止</button></div>
+      </div>
+      <div class="kk-player">
+        <button type="button" id="btnPlay" class="btn small" disabled>▶ 再生</button>
+        <input type="range" id="scrub" min="0" max="1000" value="0" step="1" disabled aria-label="再生位置">
+        <span id="tc" class="tc2">0:00</span>
+      </div>
+      <video id="vid" class="kk-vid" playsinline muted preload="auto"></video>
+    </div>
+
+    <div class="kk-side">
+      <div class="kk-card">
+        <h2><span class="num">2</span>隠し方を選ぶ</h2>
+        <div class="kk-tabs" role="tablist">
+          <button type="button" data-type="stamp" aria-pressed="true">スタンプ</button>
+          <button type="button" data-type="blur" aria-pressed="false">ぼかし</button>
+          <button type="button" data-type="mosaic" aria-pressed="false">モザイク</button>
+        </div>
+        <div id="stampBox">
+          <div class="kk-stamps" id="stamps"></div>
+          <button type="button" class="linkbtn" id="btnImg">＋ 自分の画像をスタンプにする <span class="pro">PRO</span></button>
+          <input type="file" id="imgIn" accept="image/*" hidden>
+        </div>
+        <label class="kk-range">大きさ <input type="range" id="size" min="70" max="200" value="120"><output id="sizeOut">120%</output></label>
+      </div>
+
+      <div class="kk-card">
+        <h2><span class="num">3</span>顔を探す</h2>
+        <button type="button" class="btn wide" id="btnAnalyze" disabled>顔を自動で探す</button>
+        <p class="muted small" id="msg">動画を選ぶと押せるようになります。</p>
+        <div class="kk-faces" id="faces"></div>
+      </div>
+
+      <div class="kk-card">
+        <h2><span class="num">4</span>保存する</h2>
+        <button type="button" class="btn wide" id="btnExport" disabled>動画を書き出す（MP4）</button>
+        <p class="muted small" id="exportMsg">音声はそのまま残ります。</p>
+        <div class="kk-result" id="result" hidden>
+          <a class="btn wide" id="dl" download>⬇ 保存する</a>
+          <button type="button" class="btn wide alt2" id="btnShare" hidden>共有・写真に保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="kk-card kk-pro" id="proBox">
+  <h2>PRO版（買い切り）</h2>
+  <div class="tbl"><table>
+    <tr><th></th><th>無料</th><th>PRO</th></tr>
+    <tr><th>長さ</th><td>60秒まで</td><td>3分まで</td></tr>
+    <tr><th>右上の小さなロゴ</th><td>入る</td><td>なし</td></tr>
+    <tr><th>自分の画像をスタンプに</th><td>―</td><td>○</td></tr>
+    <tr><th>スタンプ・ぼかし・モザイク</th><td>○</td><td>○</td></tr>
+  </table></div>
+  <p class="muted small">BOOTHで購入すると「PROコード」が届きます。下に入力すると、このブラウザでずっとPRO版として使えます。</p>
+  <div class="cta-row"><a class="btn small" href="https://tkbtelop.booth.pm/" rel="noopener" id="proBuy">BOOTHでPROコードを買う</a></div>
+  <form class="kk-code" id="codeForm"><input id="codeIn" placeholder="KAO-XXXX-XXXX" autocomplete="off" aria-label="PROコード"><button type="submit" class="btn small">有効にする</button></form>
+  <p class="small" id="proState"></p>
+</div>
+
+</div></section>
+
+<section><div class="wrap kk-info">
+<h2>よくある質問</h2>
+<dl>
+<dt>動画はどこかにアップロードされますか？</dt>
+<dd>されません。顔の検出も書き出しも、すべてお使いの端末のブラウザの中で行います。家族やお子さんが映った動画でも安心してお使いください。</dd>
+<dt>対応ブラウザは？</dt>
+<dd>パソコンの Chrome / Edge と、iPhone・Android の最新ブラウザ（Safari / Chrome）。古いブラウザでは書き出しができないことがあります。</dd>
+<dt>隠したくない人がいるときは？</dt>
+<dd>「顔を探す」のあとに見つかった顔が一覧で出ます。チェックを外した顔は隠しません。</dd>
+<dt>横顔や小さい顔は？</dt>
+<dd>真横を向いた顔、手で隠れた顔、とても小さい顔は見つけられないことがあります。保存前にプレビューで確認してください。</dd>
+<dt>Premiere Pro / After Effects で作業したい</dt>
+<dd>同じ顔認識を使ったプラグイン「Face Stamp」「Face Mosaic」を <a href="https://tkbtelop.booth.pm/" rel="noopener">BOOTH</a> で販売しています。長い動画や、編集ソフトの中で細かく調整したい方はこちらをどうぞ。</dd>
+</dl>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<p>販売：<a href="https://tkbtelop.booth.pm/" rel="noopener">TKB テロップ工房（BOOTH）</a>。お問い合わせはBOOTHのショップページの「メッセージを送る」からどうぞ。</p>
+<p>顔認識に MediaPipe（Google, Apache-2.0）、動画の読み書きに Mediabunny（MPL-2.0）を使っています。<a href="./THIRD_PARTY_NOTICES.txt">ライセンス</a></p>
+<p>© 2026 TKB テロップ工房</p>
+</div></footer>
+
+<script src="./facetrack.js"></script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

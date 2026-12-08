@@ -1,0 +1,11 @@
+顔かくしメーカー uses the following third-party software:
+
+1. MediaPipe Tasks Vision (@mediapipe/tasks-vision 0.10.14) and the BlazeFace short-range
+   face detection model, by Google LLC.
+   Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
+   Files: lib/vision_bundle.mjs, lib/wasm/*, models/blaze_face_short_range.tflite
+
+2. Mediabunny 1.66.5, by Vanilagy.
+   Licensed under the Mozilla Public License, Version 2.0: https://mozilla.org/MPL/2.0/
+   Source code: https://github.com/Vanilagy/mediabunny
+   File (unmodified): lib/mediabunny.min.mjs
